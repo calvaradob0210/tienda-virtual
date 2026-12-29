@@ -35,7 +35,7 @@ export function CheckoutPage() {
         clear()
         return
       }
-      if (res.status !== 400 && res.status !== 409) throw new Error()
+      if (![400, 409, 429].includes(res.status)) throw new Error()
       const body = await res.json()
       if (body.conflicts) sync(body.conflicts)
       setError(body.error)
